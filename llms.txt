@@ -1,33 +1,27 @@
-# nl.nuts.anw#0.1.0: Netherlands - ANW implementation guide
+# nl.nuts.anw#0.1.0: Netherlands - ANW implementation guide(en)
 
 ## Pages
 
-* [Home](index.md)
-* [ANW Bronhouder Capability Statement v1.0.0](CapabilityStatement-ANWBronhouderCapabilityStatement-v1.0.0.md)
-* [ANW Bronhouder Capability Statement v1.0.0 - Testing](CapabilityStatement-ANWBronhouderCapabilityStatement-v1.0.0-testing.md)
-* [ANW Bronhouder Capability Statement v1.0.0 - XML Representation](CapabilityStatement-ANWBronhouderCapabilityStatement-v1.0.0.xml.md)
-* [Technical Implementation Btg](technical-implementation-btg.md)
-* [Technical Implementation Time Registration](technical-implementation-time-registration.md)
-* [Artifacts Summary](artifacts.md)
-* [ANW Bronhouder Capability Statement v1.0.0 - TTL Representation](CapabilityStatement-ANWBronhouderCapabilityStatement-v1.0.0.ttl.md)
-* [](CapabilityStatement-ANWBronhouderCapabilityStatement-v1.0.0.change.history.md)
-* [ANW Bronhouder Capability Statement v1.0.0 - JSON Representation](CapabilityStatement-ANWBronhouderCapabilityStatement-v1.0.0.json.md)
-* [Technical Implementation Versioning](technical-implementation-versioning.md)
-* [Technical Documentation v 1](technical-documentation-v1.md)
+* [Home](en/index.md)
+* [Technical Implementation Versioning](en/technical-implementation-versioning.md)
+* [Technical Implementation Btg](en/technical-implementation-btg.md)
+* [Technical Documentation v 1](en/technical-documentation-v1.md)
+* [Technical Implementation Time Registration](en/technical-implementation-time-registration.md)
+* [Artifacts Summary](en/artifacts.md)
 
 ## Resources
 
 ### CapabilityStatements
 
-* [ANW Bronhouder Capability Statement v1.0.0](CapabilityStatement-ANWBronhouderCapabilityStatement-v1.1.0.md)
-* [ANW Bronhouder Capability Statement v1.1.0](CapabilityStatement-ANWBronhouderCapabilityStatement-v1.1.0.md)
-* [ANW Regisseur Capability Statement v1.0.0](CapabilityStatement-ANWRegisseurCapabilityStatement-v1.0.0.md)
-* [ANW Zorgverlener Capability Statement v1.0.0](CapabilityStatement-ANWZorgverlenerCapabilityStatement-v1.0.0.md)
+* [ANW Bronhouder Capability Statement v1.0.0](en/CapabilityStatement-ANWBronhouderCapabilityStatement-v1.0.0.md)
+* [ANW Bronhouder Capability Statement v1.1.0](en/CapabilityStatement-ANWBronhouderCapabilityStatement-v1.1.0.md)
+* [ANW Regisseur Capability Statement v1.0.0](en/CapabilityStatement-ANWRegisseurCapabilityStatement-v1.0.0.md)
+* [ANW Zorgverlener Capability Statement v1.0.0](en/CapabilityStatement-ANWZorgverlenerCapabilityStatement-v1.0.0.md)
 
 ### ImplementationGuides
 
-* [Netherlands - ANW implementation guide](index.md)
+* [Netherlands - ANW implementation guide](en/ImplementationGuide-nl.nuts.anw.md)
 
 ### OperationDefinitions
 
-* [ANW-zorg](OperationDefinition-ANW-zorg.md)
+* [ANW-zorg](en/OperationDefinition-ANW-zorg.md)

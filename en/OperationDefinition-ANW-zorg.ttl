@@ -1,0 +1,60 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<http://nuts-foundation.github.io/nl-generic-anw-ig/OperationDefinition/ANW-zorg> a fhir:OperationDefinition ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "ANW-zorg"] ;
+  fhir:Resource.language [ fhir:value "en"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: OperationDefinition ANW-zorg</b></p><a name=\"ANW-zorg\"> </a><a name=\"hcANW-zorg\"> </a><p>URL: [base]/Practitioner?_query=ANW-zorg&amp;...</p><p>URL: [base]/Patient?_query=ANW-zorg&amp;...</p><h3>Parameters</h3><table class=\"grid\"><tr><td><b>Use</b></td><td><b>Name</b></td><td><b>Scope</b></td><td><b>Cardinality</b></td><td><b>Type</b></td><td><b>Binding</b></td><td><b>Documentation</b></td></tr></table></div>"
+  ] ;
+  fhir:OperationDefinition.url [ fhir:value "http://nuts-foundation.github.io/nl-generic-anw-ig/OperationDefinition/ANW-zorg"] ;
+  fhir:OperationDefinition.version [ fhir:value "0.1.0"] ;
+  fhir:OperationDefinition.name [ fhir:value "ANW-zorg"] ;
+  fhir:OperationDefinition.status [ fhir:value "active"] ;
+  fhir:OperationDefinition.kind [ fhir:value "query"] ;
+  fhir:OperationDefinition.date [ fhir:value "2026-12-01T07:10:44+00:00"^^xsd:dateTime] ;
+  fhir:OperationDefinition.publisher [ fhir:value "Stichting Nuts"] ;
+  fhir:OperationDefinition.contact [
+     fhir:index -1 ;
+     fhir:ContactDetail.name [ fhir:value "Stichting Nuts" ] ;
+     fhir:ContactDetail.telecom [
+       fhir:index -1 ;
+       fhir:ContactPoint.system [ fhir:value "url" ] ;
+       fhir:ContactPoint.value [ fhir:value "https://www.nuts.nl" ]
+     ]
+  ] ;
+  fhir:OperationDefinition.description [ fhir:value "Custom named query on Practitioner or Patient, invoked with _query=ANW-zorg"] ;
+  fhir:OperationDefinition.jurisdiction [
+     fhir:index -1 ;
+     fhir:CodeableConcept.coding [
+       fhir:index -1 ;
+       fhir:Coding.system [ fhir:value "urn:iso:std:iso:3166" ] ;
+       fhir:Coding.code [ fhir:value "NL" ] ;
+       fhir:Coding.display [ fhir:value "Netherlands" ]
+     ]
+  ] ;
+  fhir:OperationDefinition.code [ fhir:value "ANW-zorg"] ;
+  fhir:OperationDefinition.resource [
+     fhir:value "Practitioner" ;
+     fhir:index -1
+  ], [
+     fhir:value "Patient" ;
+     fhir:index -1
+  ] ;
+  fhir:OperationDefinition.system [ fhir:value "false"^^xsd:boolean] ;
+  fhir:OperationDefinition.type [ fhir:value "true"^^xsd:boolean] ;
+  fhir:OperationDefinition.instance [ fhir:value "false"^^xsd:boolean] .
+
+# - ontology header ------------------------------------------------------------
+
+<http://nuts-foundation.github.io/nl-generic-anw-ig/OperationDefinition/ANW-zorg.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+
