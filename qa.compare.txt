@@ -1,7 +1,7 @@
 NLAnwIG : Validation Results
 =========================================
 
-err = 45, warn = 35, info = 6, broken links = 2
+err = 41, warn = 35, info = 6, broken links = 2
 $--
 Generated $--. FHIR version $-- for nl.nuts.anw#$-- (canonical = http://nuts-foundation.github.io/nl-generic-anw-ig)
  Build Errors : 19 / 4 / 0
@@ -9,7 +9,7 @@ Generated $--. FHIR version $-- for nl.nuts.anw#$-- (canonical = http://nuts-fou
  /github/workspace/fsh-generated/resources/CapabilityStatement-ANWBronhouderCapabilityStatement-v1.1.0 : 7 / 14 / 2
  /github/workspace/fsh-generated/resources/CapabilityStatement-ANWRegisseurCapabilityStatement-v1.0.0 : 5 / 1 / 2
  /github/workspace/fsh-generated/resources/CapabilityStatement-ANWZorgverlenerCapabilityStatement-v1.0.0 : 5 / 2 / 2
- /github/workspace/fsh-generated/resources/ImplementationGuide-nl.nuts.anw : 4 / 0 / 2
+ /github/workspace/fsh-generated/resources/ImplementationGuide-nl.nuts.anw : 0 / 0 / 2
  /github/workspace/fsh-generated/resources/OperationDefinition-ANW-zorg : 0 / 1 / 2
 </table>
 
@@ -110,10 +110,6 @@ ERROR: /github/workspace/fsh-generated/resources/CapabilityStatement-ANWZorgverl
 
 
 == fsh-generated/resources/ImplementationGuide-nl.nuts.anw.json ==
-ERROR: ImplementationGuide/nl.nuts.anw: ImplementationGuide.definition.extension[8].extension[0].value.ofType(code): The System URI could not be determined for the code 'path-image-source' in the ValueSet 'http://hl7.org/fhir/tools/ValueSet/ig-parameters|1.3.0'
-ERROR: ImplementationGuide/nl.nuts.anw: ImplementationGuide.definition.extension[8].extension[0].value.ofType(code): The value provided ('path-image-source') was not found in the value set 'ig-parameters Codes ValueSet' (http://hl7.org/fhir/tools/ValueSet/ig-parameters|1.3.0), and a code is required from this value set  (error message = The System URI could not be determined for the code 'path-image-source' in the ValueSet 'http://hl7.org/fhir/tools/ValueSet/ig-parameters|1.3.0'; The provided code '#path-image-source' was not found in the value set 'http://hl7.org/fhir/tools/ValueSet/ig-parameters|1.3.0')
-ERROR: ImplementationGuide/nl.nuts.anw: ImplementationGuide.definition.extension[9].extension[0].value.ofType(code): The System URI could not be determined for the code 'path-image-source' in the ValueSet 'http://hl7.org/fhir/tools/ValueSet/ig-parameters|1.3.0'
-ERROR: ImplementationGuide/nl.nuts.anw: ImplementationGuide.definition.extension[9].extension[0].value.ofType(code): The value provided ('path-image-source') was not found in the value set 'ig-parameters Codes ValueSet' (http://hl7.org/fhir/tools/ValueSet/ig-parameters|1.3.0), and a code is required from this value set  (error message = The System URI could not be determined for the code 'path-image-source' in the ValueSet 'http://hl7.org/fhir/tools/ValueSet/ig-parameters|1.3.0'; The provided code '#path-image-source' was not found in the value set 'http://hl7.org/fhir/tools/ValueSet/ig-parameters|1.3.0')
 INFORMATION: Resource: The resource ImplementationGuide/nl.nuts.anw could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 

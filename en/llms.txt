@@ -4,10 +4,10 @@
 
 * [Home](index.md)
 * [Technical Implementation Versioning](technical-implementation-versioning.md)
-* [Technical Implementation Btg](technical-implementation-btg.md)
-* [Technical Documentation v 1](technical-documentation-v1.md)
 * [Technical Implementation Time Registration](technical-implementation-time-registration.md)
 * [Artifacts Summary](artifacts.md)
+* [Technical Documentation v 1](technical-documentation-v1.md)
+* [Technical Implementation Btg](technical-implementation-btg.md)
 
 ## Resources
 

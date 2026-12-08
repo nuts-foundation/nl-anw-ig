@@ -82,20 +82,28 @@ Voor **dataminimalisatie** vraagt het systeem van de ANW-Zorgverlener via `_elem
 
 Voor het zoeken naar patiënten in de BTG-flow wordt een nieuwe named query geïntroduceerd: `anw`. Deze vervangt voor deze flow het gebruik van de bestaande `ANW-zorg`-query.
 
-Het systeem van de ANW-Zorgverlener voert deze query uit bij de ANW-Bronhouder via `POST /Patient/_search?_query=anw&_elements=name,address,birthDate`. De parameters `_query` en `_elements` staan in de URL. De patiëntgebonden zoekparameters (`name` en `birthdate`) worden als `application/x-www-form-urlencoded` in de requestbody meegestuurd. Deze aanroep maakt gebruik van de standaard [FHIR STU3 POST-search](https://hl7.org/fhir/STU3/http.html#search).
+Het systeem van de ANW-Zorgverlener voert deze query uit bij de ANW-Bronhouder via `POST /Patient/_search?_query=anw&_elements=name,address,birthDate`. De parameters `_query` en `_elements` staan in de URL. De patiëntgebonden zoekparameters (`family:contains` en `birthdate`) worden als `application/x-www-form-urlencoded` in de requestbody meegestuurd. Deze aanroep maakt gebruik van de standaard [FHIR STU3 POST-search](https://hl7.org/fhir/STU3/http.html#search).
 
 Door patiëntgebonden zoekwaarden in de body te versturen, komen deze niet in de request-URL terecht. Dit beperkt het risico dat de waarden in URL-logs worden opgeslagen. Dezelfde aanroep kan in de toekomst worden uitgebreid met zoeken op BSN. Een BSN-filter maakt nog geen deel uit van deze query.
 
 Voor de query `anw` gelden de volgende afspraken:
 
 * **Gebruikerscontext en logging**: de gebruikerscontext van de ingelogde zorgverlener is verplicht en wordt vastgelegd.
-* **Verplichte zoekparameters**: de aanvraag bevat `name` en/of `birthdate`. Minimaal één van beide is verplicht; een combinatie is toegestaan.
 * **Afbakening van de resultaten**: de resultaten worden beperkt tot de patiënten die binnen de scope van de zorgverlener en bronhouder vallen.
 * **Beperkte responsvelden**: het systeem van de ANW-Zorgverlener vraagt via `_elements` alleen de patiëntgegevens `name`, `address` en `birthDate` op. De ANW-Bronhouder controleert of de parameter aanwezig is.
 
-De zoekparameter `name` bepaalt waarop wordt gezocht. In `_elements=name,address,birthDate` verwijst `name` naar het veld dat in de respons wordt teruggegeven. De zoekparameter en de selectie van responsvelden hebben dus elk een eigen functie.
+###### Zoekparameters
 
-Voorbeeld van een zoekaanvraag:
+De aanvraag bevat minimaal één van de volgende zoekparameters. Beide parameters mogen samen worden meegestuurd.
+
+| | |
+| :--- | :--- |
+| `family:contains` | Voor zoeken op achternaam gebruikt de client`family`met de modifier`:contains`. De ANW-Bronhouder zoekt hoofdletter- en accentongevoelig naar de zoekterm op elke positie in de eigen achternaam of een geregistreerde aangenomen achternaam of partnernaam. Voornamen tellen niet mee. |
+| `birthdate` | Volledige geboortedatum in het formaat`YYYY-MM-DD`. De ANW-Bronhouder retourneert alleen patiënten van wie de geboortedatum exact overeenkomt met de opgegeven datum. |
+
+###### Voorbeeld van een zoekaanvraag
+
+In de formuliergecodeerde body wordt de dubbele punt in `family:contains` gecodeerd als `%3A`.
 
 ```
 POST /Patient/_search?_query=anw&_elements=name,address,birthDate HTTP/1.1
@@ -103,7 +111,7 @@ Host: bronhouder.example.nl
 Accept: application/fhir+json
 Content-Type: application/x-www-form-urlencoded
 
-name=Jansen&birthdate=1980-01-01
+family:contains=jan&birthdate=1980-01-01
 
 ```
 

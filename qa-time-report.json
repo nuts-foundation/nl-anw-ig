@@ -1,53 +1,43 @@
 {
-  "date" : "Tue, 01 Dec, 2026 07:10:44 +0000",
+  "date" : "Tue, 08 Dec, 2026 10:00:21 +0000",
   "doco" : "For each file: start is seconds after start activity occurred. Length = milliseconds activity took",
   "files" : [{
     "name" : "/fsh-generated/resources/ImplementationGuide-nl.nuts.anw.json",
     "size" : 3863,
     "processes" : [{
       "activity" : "load",
-      "start" : 29,
-      "length" : 6
+      "start" : 18,
+      "length" : 8
     },
     {
       "activity" : "checkR4R4B",
-      "start" : 29,
-      "length" : 6
+      "start" : 18,
+      "length" : 10
     },
     {
       "activity" : "generateNarratives",
-      "start" : 29,
-      "length" : 33
+      "start" : 18,
+      "length" : 39
     },
     {
       "activity" : "validate",
-      "start" : 32,
-      "length" : 1705
-    },
-    {
-      "activity" : "scanForUsageStats",
-      "start" : 34,
-      "length" : 1
+      "start" : 21,
+      "length" : 1927
     },
     {
       "activity" : "generate1",
-      "start" : 34,
-      "length" : 54
+      "start" : 23,
+      "length" : 56
     },
     {
       "activity" : "generate2",
-      "start" : 36,
-      "length" : 50
+      "start" : 25,
+      "length" : 52
     },
     {
       "activity" : "generateValidationPack",
-      "start" : 41,
+      "start" : 29,
       "length" : 3
-    },
-    {
-      "activity" : "scanExamplesForR5",
-      "start" : 43,
-      "length" : 1
     }]
   },
   {
@@ -55,53 +45,53 @@
     "size" : 8654,
     "processes" : [{
       "activity" : "loadResources",
-      "start" : 29,
-      "length" : 3
+      "start" : 18,
+      "length" : 4
     },
     {
       "activity" : "load",
-      "start" : 29,
-      "length" : 6
+      "start" : 18,
+      "length" : 7
     },
     {
       "activity" : "load-configure",
-      "start" : 29,
+      "start" : 18,
       "length" : 2
     },
     {
-      "activity" : "loadDepInfo",
-      "start" : 29,
-      "length" : 1
-    },
-    {
       "activity" : "checkR4R4B",
-      "start" : 29,
+      "start" : 18,
       "length" : 1
     },
     {
       "activity" : "generateNarratives",
-      "start" : 29,
-      "length" : 202
+      "start" : 18,
+      "length" : 167
     },
     {
       "activity" : "validate",
-      "start" : 30,
-      "length" : 1797
+      "start" : 19,
+      "length" : 1524
     },
     {
       "activity" : "generate1",
-      "start" : 34,
-      "length" : 21
+      "start" : 23,
+      "length" : 33
     },
     {
       "activity" : "generate2",
-      "start" : 36,
-      "length" : 57
+      "start" : 25,
+      "length" : 55
     },
     {
       "activity" : "generateValidationPack",
-      "start" : 41,
+      "start" : 29,
       "length" : 2
+    },
+    {
+      "activity" : "scanExamplesForR5",
+      "start" : 31,
+      "length" : 1
     }]
   },
   {
@@ -109,42 +99,42 @@
     "size" : 9167,
     "processes" : [{
       "activity" : "loadResources",
-      "start" : 29,
-      "length" : 2
+      "start" : 18,
+      "length" : 3
     },
     {
       "activity" : "load",
-      "start" : 29,
-      "length" : 4
+      "start" : 18,
+      "length" : 5
     },
     {
       "activity" : "checkR4R4B",
-      "start" : 29,
-      "length" : 1
+      "start" : 18,
+      "length" : 2
     },
     {
       "activity" : "generateNarratives",
-      "start" : 29,
-      "length" : 15
+      "start" : 19,
+      "length" : 16
     },
     {
       "activity" : "validate",
-      "start" : 31,
-      "length" : 162
+      "start" : 21,
+      "length" : 149
     },
     {
       "activity" : "generate1",
-      "start" : 34,
-      "length" : 19
+      "start" : 23,
+      "length" : 24
     },
     {
       "activity" : "generate2",
-      "start" : 36,
-      "length" : 41
+      "start" : 25,
+      "length" : 39
     },
     {
       "activity" : "generateValidationPack",
-      "start" : 41,
+      "start" : 29,
       "length" : 1
     }]
   },
@@ -152,43 +142,38 @@
     "name" : "fsh-generated/resources/CapabilityStatement-ANWRegisseurCapabilityStatement-v1.0.0.json",
     "size" : 1326,
     "processes" : [{
-      "activity" : "loadResources",
-      "start" : 29,
-      "length" : 1
-    },
-    {
       "activity" : "load",
-      "start" : 29,
+      "start" : 18,
       "length" : 2
     },
     {
-      "activity" : "checkR4R4B",
-      "start" : 29,
-      "length" : 1
-    },
-    {
       "activity" : "generateNarratives",
-      "start" : 29,
-      "length" : 4
+      "start" : 19,
+      "length" : 3
     },
     {
       "activity" : "validate",
-      "start" : 32,
+      "start" : 21,
       "length" : 10
     },
     {
+      "activity" : "scanForUsageStats",
+      "start" : 23,
+      "length" : 1
+    },
+    {
       "activity" : "generate1",
-      "start" : 34,
-      "length" : 7
+      "start" : 23,
+      "length" : 9
     },
     {
       "activity" : "generate2",
-      "start" : 36,
-      "length" : 18
+      "start" : 25,
+      "length" : 14
     },
     {
       "activity" : "generateValidationPack",
-      "start" : 41,
+      "start" : 29,
       "length" : 1
     }]
   },
@@ -196,85 +181,75 @@
     "name" : "fsh-generated/resources/CapabilityStatement-ANWZorgverlenerCapabilityStatement-v1.0.0.json",
     "size" : 1537,
     "processes" : [{
+      "activity" : "loadResources",
+      "start" : 18,
+      "length" : 2
+    },
+    {
       "activity" : "load",
-      "start" : 29,
+      "start" : 18,
       "length" : 2
     },
     {
       "activity" : "generateNarratives",
-      "start" : 29,
+      "start" : 19,
       "length" : 3
     },
     {
       "activity" : "validate",
-      "start" : 32,
-      "length" : 241
+      "start" : 21,
+      "length" : 223
     },
     {
       "activity" : "generate1",
-      "start" : 34,
+      "start" : 23,
       "length" : 7
     },
     {
       "activity" : "generate2",
-      "start" : 36,
-      "length" : 17
+      "start" : 25,
+      "length" : 14
     }]
   },
   {
     "name" : "fsh-generated/resources/OperationDefinition-ANW-zorg.json",
     "size" : 448,
     "processes" : [{
-      "activity" : "loadResources",
-      "start" : 29,
-      "length" : 1
-    },
-    {
       "activity" : "load",
-      "start" : 29,
-      "length" : 8
+      "start" : 18,
+      "length" : 9
     },
     {
       "activity" : "generateNarratives",
-      "start" : 29,
+      "start" : 19,
       "length" : 3
     },
     {
       "activity" : "validate",
-      "start" : 29,
-      "length" : 1
-    },
-    {
-      "activity" : "validate",
-      "start" : 29,
-      "length" : 594
+      "start" : 19,
+      "length" : 467
     },
     {
       "activity" : "generate1",
-      "start" : 34,
-      "length" : 7
+      "start" : 23,
+      "length" : 6
     },
     {
       "activity" : "generate2",
-      "start" : 36,
-      "length" : 14
+      "start" : 25,
+      "length" : 11
     }]
   },
   {
     "name" : "/input/includes/img.html",
-    "size" : 287,
-    "processes" : [{
-      "activity" : "generate2",
-      "start" : 36,
-      "length" : 1
-    }]
+    "size" : 287
   },
   {
     "name" : "/fsh-generated/includes/fsh-link-references.md",
     "size" : 479,
     "processes" : [{
       "activity" : "generate2",
-      "start" : 36,
+      "start" : 25,
       "length" : 1
     }]
   },
@@ -283,21 +258,21 @@
     "size" : 1652
   },
   {
+    "name" : "/input/pagecontent/technical-implementation-time-registration.md",
+    "size" : 14820,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 25,
+      "length" : 6
+    }]
+  },
+  {
     "name" : "/input/pagecontent/technical-documentation-v1.md",
     "size" : 46392,
     "processes" : [{
       "activity" : "generate2",
-      "start" : 36,
-      "length" : 16
-    }]
-  },
-  {
-    "name" : "/input/pagecontent/technical-implementation-btg.md",
-    "size" : 19470,
-    "processes" : [{
-      "activity" : "generate2",
-      "start" : 36,
-      "length" : 3
+      "start" : 25,
+      "length" : 10
     }]
   },
   {
@@ -305,26 +280,21 @@
     "size" : 8654,
     "processes" : [{
       "activity" : "generate2",
-      "start" : 36,
-      "length" : 1
-    }]
-  },
-  {
-    "name" : "/input/pagecontent/technical-implementation-time-registration.md",
-    "size" : 14820,
-    "processes" : [{
-      "activity" : "generate2",
-      "start" : 36,
+      "start" : 25,
       "length" : 2
     }]
   },
   {
     "name" : "/input/pagecontent/index.md",
-    "size" : 1061,
+    "size" : 1061
+  },
+  {
+    "name" : "/input/pagecontent/technical-implementation-btg.md",
+    "size" : 19868,
     "processes" : [{
       "activity" : "generate2",
-      "start" : 36,
-      "length" : 1
+      "start" : 25,
+      "length" : 3
     }]
   },
   {
@@ -333,78 +303,68 @@
   },
   {
     "name" : "/template/config/_config.yml",
-    "size" : 140
+    "size" : 140,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 25,
+      "length" : 1
+    }]
   },
   {
     "name" : "/input/images",
     "size" : 0
   },
   {
-    "name" : "/input/images/etransfer.png",
-    "size" : 141356,
-    "processes" : [{
-      "activity" : "generate2",
-      "start" : 36,
-      "length" : 1
-    }]
-  },
-  {
-    "name" : "/input/images/ANW_koppelen.png",
-    "size" : 336944
-  },
-  {
-    "name" : "/input/images/ANW_Regisseur_sequence.png",
-    "size" : 48168,
-    "processes" : [{
-      "activity" : "generate2",
-      "start" : 36,
-      "length" : 1
-    }]
-  },
-  {
-    "name" : "/input/images/ANWSequence_V3.png",
-    "size" : 94831
-  },
-  {
-    "name" : "/input/images/ANWSequence_btg.puml",
-    "size" : 1112
-  },
-  {
     "name" : "/input/images/ANW_Regisseur_sequence.puml",
     "size" : 741
   },
   {
-    "name" : "/input/images/ANWSequence_V3.puml",
-    "size" : 1591,
-    "processes" : [{
-      "activity" : "generate2",
-      "start" : 36,
-      "length" : 1
-    }]
-  },
-  {
-    "name" : "/input/images/etransfer.puml",
-    "size" : 2884,
-    "processes" : [{
-      "activity" : "validate",
-      "start" : 34,
-      "length" : 1
-    }]
+    "name" : "/input/images/ANWSequence_btg.png",
+    "size" : 68143
   },
   {
     "name" : "/input/images/versioning-sequence.png",
     "size" : 57505
   },
   {
+    "name" : "/input/images/ANWSequence_btg.puml",
+    "size" : 1112
+  },
+  {
+    "name" : "/input/images/ANWSequence_V3.png",
+    "size" : 94831,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 25,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/etransfer.puml",
+    "size" : 2884
+  },
+  {
     "name" : "/input/images/versioning-sequence.puml",
     "size" : 1316
   },
   {
-    "name" : "/input/images/ANWSequence_btg.png",
-    "size" : 68143,
+    "name" : "/input/images/ANW_Regisseur_sequence.png",
+    "size" : 48168
+  },
+  {
+    "name" : "/input/images/etransfer.png",
+    "size" : 141356
+  },
+  {
+    "name" : "/input/images/ANWSequence_V3.puml",
+    "size" : 1591
+  },
+  {
+    "name" : "/input/images/ANW_koppelen.png",
+    "size" : 336944,
     "processes" : [{
       "activity" : "generate2",
-      "start" : 36,
+      "start" : 25,
       "length" : 1
     }]
   },
@@ -417,8 +377,8 @@
     "size" : 4240,
     "processes" : [{
       "activity" : "generate2",
-      "start" : 36,
-      "length" : 2
+      "start" : 25,
+      "length" : 1
     }]
   }]
 }

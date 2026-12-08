@@ -270,7 +270,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <p>Voor het zoeken naar patiënten in de BTG-flow wordt een nieuwe named query geïntroduceerd: <code class="language-plaintext highlighter-rouge">anw</code>. Deze vervangt voor deze flow het gebruik van de bestaande <code class="language-plaintext highlighter-rouge">ANW-zorg</code>-query.</p>
 
-<p>Het systeem van de ANW-Zorgverlener voert deze query uit bij de ANW-Bronhouder via <code class="language-plaintext highlighter-rouge">POST /Patient/_search?_query=anw&amp;_elements=name,address,birthDate</code>. De parameters <code class="language-plaintext highlighter-rouge">_query</code> en <code class="language-plaintext highlighter-rouge">_elements</code> staan in de URL. De patiëntgebonden zoekparameters (<code class="language-plaintext highlighter-rouge">name</code> en <code class="language-plaintext highlighter-rouge">birthdate</code>) worden als <code class="language-plaintext highlighter-rouge">application/x-www-form-urlencoded</code> in de requestbody meegestuurd. Deze aanroep maakt gebruik van de standaard <a href="https://hl7.org/fhir/STU3/http.html#search">FHIR STU3 POST-search</a>.</p>
+<p>Het systeem van de ANW-Zorgverlener voert deze query uit bij de ANW-Bronhouder via <code class="language-plaintext highlighter-rouge">POST /Patient/_search?_query=anw&amp;_elements=name,address,birthDate</code>. De parameters <code class="language-plaintext highlighter-rouge">_query</code> en <code class="language-plaintext highlighter-rouge">_elements</code> staan in de URL. De patiëntgebonden zoekparameters (<code class="language-plaintext highlighter-rouge">family:contains</code> en <code class="language-plaintext highlighter-rouge">birthdate</code>) worden als <code class="language-plaintext highlighter-rouge">application/x-www-form-urlencoded</code> in de requestbody meegestuurd. Deze aanroep maakt gebruik van de standaard <a href="https://hl7.org/fhir/STU3/http.html#search">FHIR STU3 POST-search</a>.</p>
 
 <p>Door patiëntgebonden zoekwaarden in de body te versturen, komen deze niet in de request-URL terecht. Dit beperkt het risico dat de waarden in URL-logs worden opgeslagen. Dezelfde aanroep kan in de toekomst worden uitgebreid met zoeken op BSN. Een BSN-filter maakt nog geen deel uit van deze query.</p>
 
@@ -278,21 +278,43 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <ul>
   <li><strong>Gebruikerscontext en logging</strong>: de gebruikerscontext van de ingelogde zorgverlener is verplicht en wordt vastgelegd.</li>
-  <li><strong>Verplichte zoekparameters</strong>: de aanvraag bevat <code class="language-plaintext highlighter-rouge">name</code> en/of <code class="language-plaintext highlighter-rouge">birthdate</code>. Minimaal één van beide is verplicht; een combinatie is toegestaan.</li>
   <li><strong>Afbakening van de resultaten</strong>: de resultaten worden beperkt tot de patiënten die binnen de scope van de zorgverlener en bronhouder vallen.</li>
   <li><strong>Beperkte responsvelden</strong>: het systeem van de ANW-Zorgverlener vraagt via <code class="language-plaintext highlighter-rouge">_elements</code> alleen de patiëntgegevens <code class="language-plaintext highlighter-rouge">name</code>, <code class="language-plaintext highlighter-rouge">address</code> en <code class="language-plaintext highlighter-rouge">birthDate</code> op. De ANW-Bronhouder controleert of de parameter aanwezig is.</li>
 </ul>
 
-<p>De zoekparameter <code class="language-plaintext highlighter-rouge">name</code> bepaalt waarop wordt gezocht. In <code class="language-plaintext highlighter-rouge">_elements=name,address,birthDate</code> verwijst <code class="language-plaintext highlighter-rouge">name</code> naar het veld dat in de respons wordt teruggegeven. De zoekparameter en de selectie van responsvelden hebben dus elk een eigen functie.</p>
+<h6 id="zoekparameters">Zoekparameters</h6>
 
-<p>Voorbeeld van een zoekaanvraag:</p>
+<p>De aanvraag bevat minimaal één van de volgende zoekparameters. Beide parameters mogen samen worden meegestuurd.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Zoekregel</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">family:contains</code></td>
+      <td>Voor zoeken op achternaam gebruikt de client <code class="language-plaintext highlighter-rouge">family</code> met de modifier <code class="language-plaintext highlighter-rouge">:contains</code>. De ANW-Bronhouder zoekt hoofdletter- en accentongevoelig naar de zoekterm op elke positie in de eigen achternaam of een geregistreerde aangenomen achternaam of partnernaam. Voornamen tellen niet mee.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">birthdate</code></td>
+      <td>Volledige geboortedatum in het formaat <code class="language-plaintext highlighter-rouge">YYYY-MM-DD</code>. De ANW-Bronhouder retourneert alleen patiënten van wie de geboortedatum exact overeenkomt met de opgegeven datum.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h6 id="voorbeeld-van-een-zoekaanvraag">Voorbeeld van een zoekaanvraag</h6>
+
+<p>In de formuliergecodeerde body wordt de dubbele punt in <code class="language-plaintext highlighter-rouge">family:contains</code> gecodeerd als <code class="language-plaintext highlighter-rouge">%3A</code>.</p>
 
 <div class="language-http highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nf">POST</span> <span class="nn">/Patient/_search?_query=anw&amp;_elements=name,address,birthDate</span> <span class="k">HTTP</span><span class="o">/</span><span class="m">1.1</span>
 <span class="na">Host</span><span class="p">:</span> <span class="s">bronhouder.example.nl</span>
 <span class="na">Accept</span><span class="p">:</span> <span class="s">application/fhir+json</span>
 <span class="na">Content-Type</span><span class="p">:</span> <span class="s">application/x-www-form-urlencoded</span>
 
-name=Jansen&amp;birthdate=1980-01-01
+family:contains=jan&amp;birthdate=1980-01-01
 </code></pre></div></div>
 
 <p>De aparte named query voorkomt dat bestaande integraties met <code class="language-plaintext highlighter-rouge">ANW-zorg</code> door deze aanvullende afspraken veranderen. De nieuwe query heeft een eigen contract voor gericht zoeken, gebruikerscontext en beperkte responsvelden. De naam <code class="language-plaintext highlighter-rouge">anw</code> koppelt de query aan de ANW-usecase. Daardoor kan ook het systeem van de ANW-Regisseur deze query gebruiken zodra het de bijbehorende afspraken ondersteunt.</p>
@@ -575,8 +597,8 @@ name=Jansen&amp;birthdate=1980-01-01
           IG © 2025+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.nuts.nl">Stichting Nuts</a>.  
           Package nl.nuts.anw#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Generated 
-  <span title="2026-12-01 07:10:00 +0000">
-    2026-12-01
+  <span title="2026-12-08 10:00:00 +0000">
+    2026-12-08
   </span>
 
           <br/>
